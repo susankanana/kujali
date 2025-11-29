@@ -1,5 +1,4 @@
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
@@ -11,53 +10,39 @@ import {
 import { MultiLangModule } from '@ngfi/multi-lang';
 
 import { BudgetsStateModule } from '@app/state/finance/budgetting/budgets';
-
 import { iTalPageModule } from '@app/elements/layout/page';
 import { PageHeadersModule } from '@app/elements/layout/page-headers';
-
-// import { TransactionTypeManagementModule } from '../transaction-type-management/transaction-type-management.module';
-// import { FinancialPlanExplorerModule } from '../financial-plan-explorer/financial-plan-explorer.module';
 
 import { CreateBudgetModalComponent } from './components/create-budget-modal/create-budget-modal.component';
 import { DisplayBudgetRecordComponent } from './components/display-budget-record/display-budget-record.component';
 import { ShareBudgetModalComponent } from './components/share-budget-modal/share-budget-modal.component';
 import { BudgetTableComponent } from './components/budget-table/budget-table.component';
-
 import { SelectBudgetPageComponent } from './pages/select-budget/select-budget.component';
-
 import { ChildBudgetsModalComponent } from './modals/child-budgets-modal/child-budgets-modal.component';
 
 import { BudgetRouter } from './budget-router';
-/**
- * Financial-Planning module. Contains financial planning creation and forecasting.
- */
+
 @NgModule({
   imports: [
-    CommonModule,
-    MaterialBricksModule,
-    MaterialDesignModule,
-    FlexLayoutModule,
     RouterModule,
     FormsModule,
     MultiLangModule,
+    MaterialBricksModule,
+    MaterialDesignModule,
+    FlexLayoutModule,
     iTalPageModule,
     PageHeadersModule,
-
     BudgetsStateModule,
-
     BudgetRouter,
   ],
-
   declarations: [
     DisplayBudgetRecordComponent,
     CreateBudgetModalComponent,
     ShareBudgetModalComponent,
-
-    SelectBudgetPageComponent,
+    SelectBudgetPageComponent, 
     BudgetTableComponent,
     ChildBudgetsModalComponent,
   ],
-
-  entryComponents: [CreateBudgetModalComponent, ShareBudgetModalComponent],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class FinancialPlanningModule {}
